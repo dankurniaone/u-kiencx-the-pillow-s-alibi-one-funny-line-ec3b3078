@@ -12,4 +12,4 @@ A small Python program for the [make.fun bounty](https://make.fun/bounty/u-kienc
 python3 main.py
 ```
 
-Set `OUTPUT_PATH` if you want the line written somewhere else while testing.
+Set `MAKEFUN_OUTPUT_DIR` if you want the line written somewhere else while testing.
