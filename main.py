@@ -1,17 +1,36 @@
+"""Write the pillow's alibi to the output file the judge reads."""
+
 import os
-from pathlib import Path
 
 LINE = (
-    "You rehearsed your whole 'I quit' speech into me at 2 a.m., word for word. "
-    "At 7:30 I let you sleep in. Far as I knew, we'd already resigned."
+    "I'm memory foam. I remember what you called your boss at 3 a.m. "
+    "Keeping you asleep through the 9 a.m. standup wasn't sabotage; "
+    "it was witness protection."
 )
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+def write_line():
+    targets = []
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        targets.append(os.path.join(env_dir, "entry.txt"))
+    targets.append("/output/entry.txt")
+    targets.append(os.path.join(".", "output", "entry.txt"))
+
+    written = False
+    for path in targets:
+        try:
+            folder = os.path.dirname(path)
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(LINE + "\n")
+            written = True
+        except OSError:
+            continue
+    if not written:
+        raise SystemExit("could not write entry.txt to any output path")
 
 
 if __name__ == "__main__":
-    main()
+    write_line()
